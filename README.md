@@ -18,13 +18,65 @@ SPF, DKIM, and DMARC are the three DNS records Gmail, Yahoo, and Microsoft now r
 ## Requirements
 
 - Python 3.10+
-- [dnspython](https://www.dnspython.org/)
+- [dnspython](https://www.dnspython.org/) — the one dependency (`pip` comes bundled with Python)
+
+### Installing Python
+
+**macOS** (recommended: Homebrew)
 
 ```bash
+# Install Homebrew if you don't have it
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install Python
+brew install python
+```
+
+**Windows**
+
+Download the installer from [python.org/downloads](https://www.python.org/downloads/) and run it. Check "Add Python to PATH" during installation.
+
+**Linux (Ubuntu/Debian)**
+
+```bash
+sudo apt update && sudo apt install python3 python3-pip
+```
+
+Verify it's installed:
+
+```bash
+python3 --version
+```
+
+### Installing the dependency
+
+**macOS (Homebrew Python)** — Homebrew protects its Python from system-wide package installs. Use a virtual environment instead:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
 pip install dnspython
 ```
 
+You'll need to run `source venv/bin/activate` again each time you open a new terminal window before using the script.
+
+**Windows / Linux / python.org installer**
+
+```bash
+pip install dnspython
+# or, if that gives "command not found":
+pip3 install dnspython
+```
+
+> If you're on Linux and get a similar "externally managed" error, the virtual environment approach above works the same way.
+
 ## Usage
+
+> **macOS users:** if you used a virtual environment to install, activate it first:
+>
+> ```bash
+> source venv/bin/activate
+> ```
 
 ```bash
 # Check a single domain
